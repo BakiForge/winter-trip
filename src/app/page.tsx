@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Link from "next/link";
 
 export default function Home() {
   
@@ -53,13 +54,13 @@ export default function Home() {
               Take your loved ones on an unforgettable New Year’s adventure.
             </p>
 
-            <a
-              href="#book"
+            <Link
+              href="/trips"
               className="inline-flex items-center gap-3 bg-[#da2c38] text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-[#b91f2b] hover:scale-105 transition-all"
             >
               Book Your Trip
               <ArrowRight size={20} />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -96,13 +97,13 @@ export default function Home() {
                 every family deserves a journey worth remembering.
               </p>
 
-              <a
-                href="#book"
+              <Link
+                href="/trips"
                 className="inline-flex items-center gap-3 bg-[#226f54] text-white px-7 py-4 rounded-full font-semibold hover:bg-[#18543e] transition"
               >
                 Discover Our Trips
                 <ArrowRight size={19} />
-              </a>
+              </Link>
             </div>
 
             <div className="relative">
@@ -190,13 +191,13 @@ export default function Home() {
             Let's make this New Year magical.
           </p>
 
-          <a
-            href="/booking"
+          <Link
+            href="/trips"
             className="inline-flex items-center gap-3 bg-[#da2c38] text-white px-9 py-4 rounded-full font-bold hover:bg-[#b91f2b] transition"
           >
             Book Your Adventure
             <ArrowRight size={20} />
-          </a>
+          </Link>
         </div>
       </section>
 
