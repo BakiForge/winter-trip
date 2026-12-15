@@ -1,0 +1,36 @@
+import { Snowflake, Menu } from "lucide-react";
+
+export default function Navbar() {
+
+    return (
+          <nav className="absolute top-0 left-0 z-20 w-full px-6 md:px-16 py-6">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <a href="/" className="flex items-center gap-2">
+            <Snowflake size={32} className="text-[#f4f0bb]" />
+            <span className="text-2xl font-bold text-white tracking-tight">
+              Winter<span className="text-[#da2c38]">Trip</span>
+            </span>
+          </a>
+
+          <div className="hidden md:flex items-center gap-10 text-white font-medium">
+            <a href="#" className="hover:text-[#da2c38] transition">
+              Home
+            </a>
+            <a href="#about" className="hover:text-[#da2c38] transition">
+              About Us
+            </a>
+            <a
+              href="#book"
+              className="bg-[#da2c38] text-white px-7 py-3 rounded-full hover:bg-[#b91f2b] transition"
+            >
+              Book Trip
+            </a>
+          </div>
+
+          <button className="md:hidden text-white">
+            <Menu size={28} />
+          </button>
+        </div>
+      </nav>
+    );
+}
