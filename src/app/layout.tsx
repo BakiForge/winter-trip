@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CartData from "./context/CartContext";
 import "./globals.css";
 
 
@@ -8,12 +9,17 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html
       lang="en"
       className={`h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+       <CartData>
+        {children}
+       </CartData>
+      </body>
     </html>
   );
 }
