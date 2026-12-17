@@ -47,5 +47,17 @@ const trips = [
 export function getTripsData() {
 
     return trips;
-    
+
+}
+
+export function findSpecificTrip(id: string) {
+
+   const foundedTrip = trips.find((trip) => { 
+
+    return String(trip.id) === id;
+
+   });
+
+   return foundedTrip;
+
 }
