@@ -2,7 +2,7 @@
 
 import { createContext, useState } from "react";
 
-type CartItem = {
+export type CartItem = {
     itemId: number,
     name: string,
     price: string,
@@ -11,7 +11,7 @@ type CartItem = {
 
 type CartContext = {
     cart: {}[],
-    addToCart: (productId: number) => void,
+    addToCart: (productId: number, productName: string, productPrice: string, productQuantity: number) => void,
     totalQuantity: number
 }
 
@@ -25,14 +25,12 @@ export default function CartData({ children } : {
     children : React.ReactNode
 }) {
 
-    const [cart, setCart] = useState<CartItem[]>([]);
+    const [cart, setCart] = useState<CartItem[]>(JSON.parse(localStorage.getItem("cart") || "[]"));
 
 
     let totalQuantity = calculateTotalQuantity();
-    console.log(cart);
-    console.log(totalQuantity);
 
-    function addToCart(productId: number) {
+    function addToCart(productId: number, productName: string, productPrice: string, productQuantity: number) {
 
         const existingProduct = cart.find((cartItem) => {
             return cartItem.itemId === productId;
@@ -49,6 +47,7 @@ export default function CartData({ children } : {
             });
 
             setCart(newCart);
+            localStorage.setItem("cart", JSON.stringify(newCart));
 
         } else {
             setCart([...cart, {
@@ -57,6 +56,7 @@ export default function CartData({ children } : {
             price: "100",
             quantity: 1
         }]);
+        localStorage.setItem("cart", JSON.stringify(cart));
         }
 
     }
