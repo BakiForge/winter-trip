@@ -21,7 +21,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center gap-10 text-white font-medium">
 
-            <Link href="/cart" className="relative hover:text-[#da2c38] transition">
+            <Link href="/orders" className="relative hover:text-[#da2c38] transition">
               <img
                 src="/shopping-cart.svg"
                 alt="Shopping cart"
