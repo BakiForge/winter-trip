@@ -12,13 +12,15 @@ export type CartItem = {
 type CartContext = {
     cart: {}[],
     addToCart: (productId: number, productName: string, productPrice: string, productQuantity: number) => void,
-    totalQuantity: number
+    totalQuantity: number,
+    totalPrice: number
 }
 
 export const CartContext = createContext<CartContext>({
     cart: [{}],
     addToCart: () => {},
-    totalQuantity: 0
+    totalQuantity: 0,
+    totalPrice: 0
 });
 
 export default function CartData({ children } : {
@@ -29,6 +31,7 @@ export default function CartData({ children } : {
 
 
     let totalQuantity = calculateTotalQuantity();
+    let totalPrice = calculateTotalPrice();
 
     function addToCart(productId: number, productName: string, productPrice: string, productQuantity: number) {
 
@@ -52,8 +55,8 @@ export default function CartData({ children } : {
         } else {
             setCart([...cart, {
             itemId: productId,
-            name: "Milk",
-            price: "100",
+            name: productName,
+            price: productPrice,
             quantity: 1
         }]);
         localStorage.setItem("cart", JSON.stringify(cart));
@@ -71,8 +74,18 @@ export default function CartData({ children } : {
         return totalQuantity;
     }
 
+    function calculateTotalPrice() {
+        let totalPrice = 0;
+
+        cart.forEach((cartItem) => {
+            totalPrice += cartItem.quantity * Number(cartItem.price);
+        });
+
+        return totalPrice;
+    }
+
     return (
-      <CartContext.Provider value={{cart, addToCart, totalQuantity}}>
+      <CartContext.Provider value={{cart, addToCart, totalQuantity, totalPrice}}>
         {children}
       </CartContext.Provider>
     );

@@ -1,6 +1,15 @@
+"use client";
+
 import Navbar from "../components/Navbar";
+import { useContext, useState } from "react";
+import { CartContext } from "../context/CartContext";
+import { getTripsData } from "../data/tripsData";
+
 
 export default function OrdersPage() {
+
+   const { cart, totalQuantity, totalPrice } = useContext(CartContext);
+   const trips = getTripsData();
 
     return (
     <div className="min-h-screen bg-[#FAF2B8]">
@@ -33,11 +42,17 @@ export default function OrdersPage() {
                 </h2>
 
                 <span className="bg-white text-[#216E55] px-4 py-2 rounded-full text-sm font-semibold">
-                    1 Trip {/** TODO: replace with the cart.length */}
+                    {cart.length} trips
                 </span>
             </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            { cart.map((cartItem) => {
+                const order = trips.find((trip) => { return trip.id === cartItem.itemId});
+
+                
+
+                return (
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
                 <div className="bg-white rounded-2xl shadow-md overflow-hidden">
 
@@ -52,7 +67,7 @@ export default function OrdersPage() {
                     <div className="p-6">
 
                         <h3 className="text-xl font-bold text-[#216E55] mb-5">
-                            Christmas in Zermatt
+                            {order?.name}
                         </h3>
 
                         <div className="space-y-3">
@@ -63,7 +78,7 @@ export default function OrdersPage() {
                                     Destination:
                                 </span>
                                 <span className="font-semibold text-[#216E55] ml-auto">
-                                    Switzerland
+                                    {order?.destination}
                                 </span>
                             </div>
 
@@ -73,7 +88,7 @@ export default function OrdersPage() {
                                     Date:
                                 </span>
                                 <span className="font-semibold text-[#216E55] ml-auto">
-                                    December 27
+                                    {order?.date}
                                 </span>
                             </div>
 
@@ -83,7 +98,7 @@ export default function OrdersPage() {
                                     Price per person:
                                 </span>
                                 <span className="font-semibold text-[#216E55] ml-auto">
-                                    1250$
+                                    {order?.price}$
                                 </span>
                             </div>
 
@@ -107,12 +122,13 @@ export default function OrdersPage() {
                                     </button>
 
                                     <span className="font-bold text-[#216E55]">
-                                        2
+                                        {cartItem.quantity}
                                     </span>
 
                                     <button
                                         type="button"
                                         className="w-9 h-9 rounded-full bg-[#216E55] text-white font-bold text-xl hover:bg-[#185840] transition cursor-pointer"
+                                        onClick={() => console.log(cart)}
                                     >
                                         +
                                     </button>
@@ -129,7 +145,7 @@ export default function OrdersPage() {
                                     Trip subtotal
                                 </p>
                                 <p className="text-2xl font-bold text-[#216E55]">
-                                    2500$
+                                    {order?.price}$
                                 </p>
                             </div>
 
@@ -147,6 +163,8 @@ export default function OrdersPage() {
 
 
             </div>
+                )
+            })}
         </section>
 
         <aside className="bg-white rounded-2xl shadow-md p-7 lg:sticky lg:top-24">
@@ -169,7 +187,7 @@ export default function OrdersPage() {
                         Booked trips
                     </span>
                     <span className="font-semibold text-[#216E55]">
-                        1 {/** TODO: replace with the cart.length */}
+                        {cart.length} 
                     </span>
                 </div>
 
@@ -178,7 +196,7 @@ export default function OrdersPage() {
                         Total persons
                     </span>
                     <span className="font-semibold text-[#216E55]">
-                        1 {/** TODO: replace with the totalQuantity */}
+                       {totalQuantity}
                     </span>
                 </div>
 
@@ -187,7 +205,7 @@ export default function OrdersPage() {
                         Subtotal
                     </span>
                     <span className="font-semibold text-[#216E55]">
-                        3500$
+                        { totalPrice === 0 ? "0" : `${totalPrice}$` }
                     </span>
                 </div>
 
@@ -201,7 +219,7 @@ export default function OrdersPage() {
                 </span>
 
                 <span className="text-3xl font-bold text-[#DF2935]">
-                    3500$
+                    { totalPrice === 0 ? "0" : `${totalPrice}$` }
                 </span>
             </div>
 
