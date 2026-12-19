@@ -13,15 +13,19 @@ type CartContext = {
     cart: {}[],
     addToCart: (productId: number, productName: string, productPrice: string, productQuantity: number) => void,
     totalQuantity: number,
-    totalPrice: number
+    totalPrice: number,
+    increaseQuantity: (orderId: number) => void,
+    decreaseQuantity: (orderId: number) => void
 }
 
 export const CartContext = createContext<CartContext>({
     cart: [{}],
     addToCart: () => {},
     totalQuantity: 0,
-    totalPrice: 0
-});
+    totalPrice: 0,
+    increaseQuantity: () => {},
+    decreaseQuantity: () => {}
+}); 
 
 export default function CartData({ children } : {
     children : React.ReactNode
@@ -84,8 +88,51 @@ export default function CartData({ children } : {
         return totalPrice;
     }
 
+    function increaseQuantity(orderId: number) {
+        
+        const existingProduct = cart.find((cartItem) => {
+            return cartItem.itemId === orderId;
+        });
+
+        if(existingProduct) {
+            
+            const newCart = cart.map((cartItem) => {
+                if(cartItem.itemId === orderId) {
+                    return { ...cartItem, quantity: cartItem.quantity + 1};
+                } else {
+                    return cartItem;
+                }
+            });
+
+            setCart(newCart);
+            localStorage.setItem("cart", JSON.stringify(newCart));
+        }
+        
+    }
+
+    function decreaseQuantity(orderId: number) {
+
+        const existingProduct = cart.find((cartItem) => {
+            return cartItem.itemId === orderId;
+        });
+
+        if(existingProduct) {
+
+            const newCart = cart.map((cartItem) => {
+                if(cartItem.itemId === orderId) {
+                    return { ...cartItem, quantity: cartItem.quantity - 1}
+                } else {
+                    return cartItem;
+                }
+            });
+
+            setCart(newCart);
+            localStorage.setItem("cart", JSON.stringify(newCart));
+        }
+    }
+
     return (
-      <CartContext.Provider value={{cart, addToCart, totalQuantity, totalPrice}}>
+      <CartContext.Provider value={{cart, addToCart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity}}>
         {children}
       </CartContext.Provider>
     );

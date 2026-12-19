@@ -8,7 +8,7 @@ import { getTripsData } from "../data/tripsData";
 
 export default function OrdersPage() {
 
-   const { cart, totalQuantity, totalPrice } = useContext(CartContext);
+   const { cart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity } = useContext(CartContext);
    const trips = getTripsData();
 
     return (
@@ -117,6 +117,7 @@ export default function OrdersPage() {
                                     <button
                                         type="button"
                                         className="w-9 h-9 rounded-full bg-[#FAF2B8] text-[#216E55] font-bold text-xl hover:bg-[#EEE9BD] transition cursor-pointer"
+                                        onClick={() => decreaseQuantity(order!.id)}
                                     >
                                         -
                                     </button>
@@ -128,7 +129,7 @@ export default function OrdersPage() {
                                     <button
                                         type="button"
                                         className="w-9 h-9 rounded-full bg-[#216E55] text-white font-bold text-xl hover:bg-[#185840] transition cursor-pointer"
-                                        onClick={() => console.log(cart)}
+                                        onClick={() => increaseQuantity(order!.id)}
                                     >
                                         +
                                     </button>
