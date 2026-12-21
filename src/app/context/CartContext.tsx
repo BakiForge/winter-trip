@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 export type CartItem = {
     itemId: number,
@@ -31,8 +31,15 @@ export default function CartData({ children } : {
     children : React.ReactNode
 }) {
 
-    const [cart, setCart] = useState<CartItem[]>(JSON.parse(localStorage.getItem("cart") || "[]"));
+    const [cart, setCart] = useState<CartItem[]>([]);
 
+    useEffect(() => {
+        const savedCart = localStorage.getItem("cart");
+        
+        if(savedCart) {
+            setCart(JSON.parse(savedCart || "[]"));
+        }
+    }, []);
 
     let totalQuantity = calculateTotalQuantity();
     let totalPrice = calculateTotalPrice();
@@ -57,13 +64,13 @@ export default function CartData({ children } : {
             localStorage.setItem("cart", JSON.stringify(newCart));
 
         } else {
-            setCart([...cart, {
+            const newCart = setCart([...cart, {
             itemId: productId,
             name: productName,
             price: productPrice,
             quantity: 1
         }]);
-        localStorage.setItem("cart", JSON.stringify(cart));
+        localStorage.setItem("cart", JSON.stringify(newCart));
         }
 
     }
@@ -72,9 +79,9 @@ export default function CartData({ children } : {
         let totalQuantity = 0;
 
         cart.forEach((cartItem) => {
-            totalQuantity += cartItem.quantity;
+        totalQuantity += cartItem.quantity;
         });
-
+        
         return totalQuantity;
     }
 
