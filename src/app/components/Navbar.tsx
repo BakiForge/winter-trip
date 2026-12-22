@@ -36,7 +36,7 @@ export default function Navbar() {
             <Link href="/" className="hover:text-[#da2c38] transition">
               Home
             </Link>
-            <Link href="#about" className="hover:text-[#da2c38] transition">
+            <Link href="/#about" className="hover:text-[#da2c38] transition">
               About Us
             </Link>
             <Link

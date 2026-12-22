@@ -1,8 +1,20 @@
 import { findSpecificTrip } from "@/app/data/tripsData";
-import Navbar from "@/app/components/Navbar";
 import AddToCartButton from "@/app/components/Button";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({params} : {
+   params: Promise<{id: string}>
+}) {
+    
+    const id = (await params).id;
+    const trip = findSpecificTrip(id);
+
+    return {
+        title: `${trip!.title}`,
+        description: `${trip!.additionalInfo}`
+    }
+}
 
 export default async function TripPage({ params } : {
     params : Promise<{id: string}>
@@ -23,7 +35,6 @@ export default async function TripPage({ params } : {
         return (
         <div className="min-h-screen bg-[#FAF2B8]">
 
-            <Navbar />
             <Suspense>
                  <main className="max-w-6xl mx-auto px-6 pt-24 py-12">
 

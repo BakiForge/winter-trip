@@ -2,6 +2,7 @@
 const trips = [
   {
     id: 1,
+    title: "Christmas Under the Matterhorn",
     name: "Christmas in Zermatt",
     destination: "Zermatt, Switzerland",
     date: "December 27 – January 2",
@@ -11,6 +12,7 @@ const trips = [
   },
   {
     id: 2,
+    title: "Discover the Magic of Lapland",
     name: "Winter Escape in Lapland",
     destination: "Rovaniemi, Finland",
     date: "December 20 – December 26",
@@ -20,6 +22,7 @@ const trips = [
   },
   {
     id: 3,
+    title: "Celebrate Among Vienna's Lights",
     name: "New Year in Vienna",
     destination: "Vienna, Austria",
     date: "December 29 – January 3",
@@ -29,6 +32,7 @@ const trips = [
   },
   {
     id: 4,
+    title: "A Christmas in the Austrian Alps",
     name: "Alpine Christmas Retreat",
     destination: "Innsbruck, Austria",
     date: "December 22 – December 28",
@@ -38,6 +42,7 @@ const trips = [
   },
   {
     id: 5,
+    title: "A Fairytale Winter in Prague",
     name: "Magical Winter in Prague",
     destination: "Prague, Czech Republic",
     date: "December 26 – January 1",
@@ -47,6 +52,7 @@ const trips = [
   },
   {
     id: 6,
+    title: "New Year's Magic in the Dolomites",
     name: "New Year in the Dolomites",
     destination: "Cortina d'Ampezzo, Italy",
     date: "December 30 – January 5",
