@@ -8,7 +8,7 @@ import { getTripsData } from "../data/tripsData";
 
 export default function OrdersPage() {
 
-   const { cart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity } = useContext(CartContext);
+   const { cart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity, removeFromCart } = useContext(CartContext);
    const trips = getTripsData();
 
     return (
@@ -52,7 +52,7 @@ export default function OrdersPage() {
                 
 
                 return (
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div key={order!.id} className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
                 <div className="bg-white rounded-2xl shadow-md overflow-hidden">
 
@@ -153,6 +153,7 @@ export default function OrdersPage() {
                             <button
                                 type="button"
                                 className="text-sm font-semibold text-[#DF2935] hover:text-[#B91C2B] transition cursor-pointer"
+                                onClick={() => removeFromCart(order!.id)}
                             >
                                 Remove trip
                             </button>

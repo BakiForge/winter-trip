@@ -1,146 +1,141 @@
+
 "use client";
 
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState, type ReactNode } from "react";
 
 export type CartItem = {
-    itemId: number,
-    name: string,
-    price: string,
-    quantity: number
-}
+    itemId: number;
+    name: string;
+    price: string;
+    quantity: number;
+};
 
-type CartContext = {
-    cart: {}[],
-    addToCart: (productId: number, productName: string, productPrice: string, productQuantity: number) => void,
-    totalQuantity: number,
-    totalPrice: number,
-    increaseQuantity: (orderId: number) => void,
-    decreaseQuantity: (orderId: number) => void
-}
+type CartContextType = {
+    cart: CartItem[];
+    addToCart: (productId: number, productName: string, productPrice: string, productQuantity: number) => void;
+    totalQuantity: number;
+    totalPrice: number;
+    increaseQuantity: (orderId: number) => void;
+    decreaseQuantity: (orderId: number) => void;
+    removeFromCart: (orderId: number) => void;
+};
 
-export const CartContext = createContext<CartContext>({
-    cart: [{}],
+export const CartContext = createContext<CartContextType>({
+    cart: [],
     addToCart: () => {},
     totalQuantity: 0,
     totalPrice: 0,
     increaseQuantity: () => {},
-    decreaseQuantity: () => {}
-}); 
+    decreaseQuantity: () => {},
+    removeFromCart: () => {}
+});
 
-export default function CartData({ children } : {
-    children : React.ReactNode
+export default function CartData({ children }: {
+    children: ReactNode;
 }) {
 
     const [cart, setCart] = useState<CartItem[]>([]);
+    const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
         const savedCart = localStorage.getItem("cart");
-        
-        if(savedCart) {
-            setCart(JSON.parse(savedCart || "[]"));
+
+        if (savedCart) {
+            try {
+                setCart(JSON.parse(savedCart));
+            } catch {
+                setCart([]);
+            }
         }
+
+        setIsLoaded(true);
     }, []);
 
-    let totalQuantity = calculateTotalQuantity();
-    let totalPrice = calculateTotalPrice();
 
-    function addToCart(productId: number, productName: string, productPrice: string, productQuantity: number) {
-
-        const existingProduct = cart.find((cartItem) => {
-            return cartItem.itemId === productId;
-        });
-
-        if(existingProduct) {
-
-            const newCart = cart.map((cartItem) => {
-                if(cartItem.itemId === productId) {
-                    return {...cartItem, quantity: cartItem.quantity + 1}
-                } else {
-                    return cartItem;
-                }
-            });
-
-            setCart(newCart);
-            localStorage.setItem("cart", JSON.stringify(newCart));
-
-        } else {
-            const newCart = setCart([...cart, {
-            itemId: productId,
-            name: productName,
-            price: productPrice,
-            quantity: 1
-        }]);
-        localStorage.setItem("cart", JSON.stringify(newCart));
+    useEffect(() => {
+        if (isLoaded) {
+            localStorage.setItem("cart", JSON.stringify(cart));
         }
+    }, [cart, isLoaded]);
 
-    }
+    const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
 
-    function calculateTotalQuantity() {
-        let totalQuantity = 0;
+    const totalPrice = cart.reduce((total, item) => total + item.quantity * Number(item.price), 0 );
 
-        cart.forEach((cartItem) => {
-        totalQuantity += cartItem.quantity;
+
+    function addToCart(
+        productId: number,
+        productName: string,
+        productPrice: string,
+        productQuantity: number
+    ) {
+        setCart((currentCart) => {
+            const existingProduct = currentCart.find((item) => item.itemId === productId);
+
+            if (existingProduct) {
+                return currentCart.map((item) =>
+                    item.itemId === productId
+                        ? { ...item, quantity: item.quantity + 1 }
+                        : item
+                );
+            }
+
+            return [
+                ...currentCart,
+                {
+                    itemId: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                }
+            ];
         });
-        
-        return totalQuantity;
     }
 
-    function calculateTotalPrice() {
-        let totalPrice = 0;
-
-        cart.forEach((cartItem) => {
-            totalPrice += cartItem.quantity * Number(cartItem.price);
-        });
-
-        return totalPrice;
-    }
-
+ 
     function increaseQuantity(orderId: number) {
-        
-        const existingProduct = cart.find((cartItem) => {
-            return cartItem.itemId === orderId;
-        });
-
-        if(existingProduct) {
-            
-            const newCart = cart.map((cartItem) => {
-                if(cartItem.itemId === orderId) {
-                    return { ...cartItem, quantity: cartItem.quantity + 1};
-                } else {
-                    return cartItem;
-                }
-            });
-
-            setCart(newCart);
-            localStorage.setItem("cart", JSON.stringify(newCart));
-        }
-        
+        setCart((currentCart) =>
+            currentCart.map((item) =>
+                item.itemId === orderId
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item
+            )
+        );
     }
 
+  
     function decreaseQuantity(orderId: number) {
+        setCart((currentCart) =>
+            currentCart
+                .map((item) =>
+                    item.itemId === orderId
+                        ? { ...item, quantity: item.quantity - 1 }
+                        : item
+                )
+                .filter((item) => item.quantity > 0)
+        );
+    }
 
-        const existingProduct = cart.find((cartItem) => {
-            return cartItem.itemId === orderId;
-        });
-
-        if(existingProduct) {
-
-            const newCart = cart.map((cartItem) => {
-                if(cartItem.itemId === orderId) {
-                    return { ...cartItem, quantity: cartItem.quantity - 1}
-                } else {
-                    return cartItem;
-                }
-            });
-
-            setCart(newCart);
-            localStorage.setItem("cart", JSON.stringify(newCart));
-        }
+  
+    function removeFromCart(orderId: number) {
+        setCart((currentCart) =>
+            currentCart.filter((item) => item.itemId !== orderId)
+        );
     }
 
     return (
-      <CartContext.Provider value={{cart, addToCart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity}}>
-        {children}
-      </CartContext.Provider>
+        <CartContext.Provider
+            value={{
+                cart,
+                addToCart,
+                totalQuantity,
+                totalPrice,
+                increaseQuantity,
+                decreaseQuantity,
+                removeFromCart
+            }}
+        >
+            {children}
+        </CartContext.Provider>
     );
 }

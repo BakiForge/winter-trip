@@ -1,6 +1,7 @@
 import { findSpecificTrip } from "@/app/data/tripsData";
 import Navbar from "@/app/components/Navbar";
 import AddToCartButton from "@/app/components/Button";
+import { Suspense } from "react";
 
 export default async function TripPage({ params } : {
     params : Promise<{id: string}>
@@ -16,8 +17,8 @@ export default async function TripPage({ params } : {
         <div className="min-h-screen bg-[#FAF2B8]">
 
             <Navbar />
-
-            <main className="max-w-6xl mx-auto px-6 pt-24 py-12">
+            <Suspense>
+                 <main className="max-w-6xl mx-auto px-6 pt-24 py-12">
 
                 <div className="mb-10">
                     <span className="text-[#DF2935] uppercase tracking-[3px] text-sm font-bold">
@@ -185,6 +186,10 @@ export default async function TripPage({ params } : {
                 </div>
 
             </main>
+            </Suspense>
+            
+
+           
     </div>
     );
 
