@@ -1,13 +1,13 @@
 "use client";
 
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { getTripsData } from "../data/tripsData";
 import Link from "next/link";
 
 export default function DisplayOrders() {
     
-    const { cart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity, removeFromCart } = useContext(CartContext);
+    const { cart, totalQuantity, totalPrice, increaseQuantity, decreaseQuantity, removeFromCart, submitOrder } = useContext(CartContext);
     const trips = getTripsData();
 
     return (
@@ -223,12 +223,13 @@ export default function DisplayOrders() {
                     </span>
                 </div>
 
-                <button
-                    type="button"
-                    className="w-full bg-[#DF2935] hover:bg-[#C82330] text-white font-bold py-4 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+               <Link
+                href="/"
+                onClick={() => submitOrder()}
+                className="inline-flex w-full items-center justify-center bg-[#DF2935] hover:bg-[#C82330] text-white font-bold py-4 px-6 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer text-center whitespace-nowrap"
                 >
-                    Submit Order →
-                </button>
+                Submit Order →
+                </Link>
 
                 <p className="text-center text-xs text-[#8BA393] mt-5">
                     ❄ Thank you for choosing WinterTrip!

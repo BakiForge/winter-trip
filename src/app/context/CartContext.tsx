@@ -2,6 +2,7 @@
 "use client";
 
 import { createContext, useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "next/router";
 
 export type CartItem = {
     itemId: number;
@@ -18,6 +19,7 @@ type CartContextType = {
     increaseQuantity: (orderId: number) => void;
     decreaseQuantity: (orderId: number) => void;
     removeFromCart: (orderId: number) => void;
+    submitOrder: () => void
 };
 
 export const CartContext = createContext<CartContextType>({
@@ -27,7 +29,8 @@ export const CartContext = createContext<CartContextType>({
     totalPrice: 0,
     increaseQuantity: () => {},
     decreaseQuantity: () => {},
-    removeFromCart: () => {}
+    removeFromCart: () => {},
+    submitOrder: () => {}
 });
 
 export default function CartData({ children }: {
@@ -123,6 +126,14 @@ export default function CartData({ children }: {
         );
     }
 
+    function submitOrder() {
+
+        localStorage.clear();
+        setCart([]);
+        alert("You have successfully submitted your order.");
+
+    }
+
     return (
         <CartContext.Provider
             value={{
@@ -132,7 +143,8 @@ export default function CartData({ children }: {
                 totalPrice,
                 increaseQuantity,
                 decreaseQuantity,
-                removeFromCart
+                removeFromCart,
+                submitOrder
             }}
         >
             {children}
