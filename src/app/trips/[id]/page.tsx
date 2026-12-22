@@ -2,6 +2,7 @@ import { findSpecificTrip } from "@/app/data/tripsData";
 import Navbar from "@/app/components/Navbar";
 import AddToCartButton from "@/app/components/Button";
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 
 export default async function TripPage({ params } : {
     params : Promise<{id: string}>
@@ -10,6 +11,12 @@ export default async function TripPage({ params } : {
     const id = (await params).id;
 
     const foundTrip = findSpecificTrip(id);
+
+    if(parseInt(id) > 6 || parseInt(id) !== Number(id)) {
+
+        notFound();
+
+    }
 
     if(foundTrip) {
 

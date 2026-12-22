@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import { getTripsData } from "../data/tripsData";
-
+import Link from "next/link";
 
 export default function OrdersPage() {
 
@@ -16,7 +16,8 @@ export default function OrdersPage() {
         
 <Navbar />
 
-<main className="max-w-7xl mx-auto px-6 pt-24 pb-16">
+    { cart.length > 0 ? (
+            <main className="max-w-7xl mx-auto px-6 pt-24 pb-16">
 
     <div className="mb-10">
         <span className="text-[#DF2935] uppercase tracking-[3px] text-sm font-bold">
@@ -146,7 +147,7 @@ export default function OrdersPage() {
                                     Trip subtotal
                                 </p>
                                 <p className="text-2xl font-bold text-[#216E55]">
-                                    {order?.price}$
+                                    {Number(order?.price) * cartItem.quantity}$
                                 </p>
                             </div>
 
@@ -240,6 +241,22 @@ export default function OrdersPage() {
 
         </div>
     </main>
+    ) : 
+    <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+        <p className="text-lg md:text-xl font-medium text-gray-600">
+            There are currently no trips to order.
+        </p>
+
+        <Link
+            href="/trips"
+            className="mt-3 font-semibold text-[#da2c38] hover:text-[#226f54] transition-colors duration-200 underline underline-offset-4"
+        >
+            Browse trips now
+        </Link>
+     </div> 
+     }
+
+
     </div>
     );
 
