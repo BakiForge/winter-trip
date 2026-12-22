@@ -5,16 +5,15 @@ import {
   Compass,
   Sparkles,
 } from "lucide-react";
-import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Link from "next/link";
 
-export default function Home() {
+export default async function Home() {
+
+  await new Promise((resolve) => setTimeout(resolve, 600));
   
   return (
      <main className="min-h-screen bg-[#f4f0bb] text-[#226f54]">
-       
-       <Navbar />
 
       <section className="relative min-h-[750px] h-screen flex items-end overflow-hidden">
 
