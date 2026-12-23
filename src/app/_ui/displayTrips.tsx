@@ -32,8 +32,8 @@ export default function DisplayTrips() {
 
                 <div className="md:w-[35%] h-64 md:h-auto">
                     <img
-                    src="/images/zermatt.jpg"
-                    alt="Zermatt winter destination"
+                    src={`images/photo${trip.id}.jpg`}
+                    alt={trip.destination}
                     className="w-full h-full object-cover"
                     />
                 </div>
