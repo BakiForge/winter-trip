@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CartData from "./context/CartContext";
 import Navbar from "./components/Navbar";
+import { Suspense } from "react";
 import "./globals.css";
 
 
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
        <CartData>
-        <Navbar />
+        <Suspense fallback={null}>
+            <Navbar />
+        </Suspense>
+        
         {children}
        </CartData>
       </body>
