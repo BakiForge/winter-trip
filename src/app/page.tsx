@@ -23,6 +23,7 @@ export default async function Home() {
           loop
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
+          poster="images\Screenshot 2026-12-23 153616.png"
         >
           <source
             src="hero.mp4"
