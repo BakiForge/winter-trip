@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WinterTrip
+
+**WinterTrip** is a winter travel booking web application that allows users to explore winter destinations, discover available trips, and book their next winter adventure.
+
+The application provides a clean and responsive user interface designed to make browsing and booking trips simple and enjoyable.
+
+**Live Demo:** [WinterTrip](https://winter-trip-sntd.vercel.app/trips)
+
+## Features
+
+- **Home Page** – An attractive landing page introducing the platform.
+- **Browse Trips** – Explore available winter destinations with detailed information.
+- **Trip Details** – View destination information, travel dates, prices, and additional details.
+- **Shopping Cart** – Add trips to the cart and manage selected bookings.
+- **Quantity Management** – Increase or decrease the number of booked places.
+- **Order Management** – Review selected trips, manage bookings, and view the total price.
+- **Responsive Design** – Optimized for different screen sizes and devices.
+- **Dynamic Pages** – Individual trip pages generated dynamically based on trip IDs.
+
+## Technologies Used
+
+- **Next.js** – React framework using the App Router.
+- **React** – Building interactive user interfaces.
+- **TypeScript** – Static typing and improved code reliability.
+- **Tailwind CSS** – Styling and responsive layouts.
+- **React Context API** – Managing global shopping cart state.
+- **Vercel** – Application deployment and hosting.
 
 ## Getting Started
 
-First, run the development server:
+To run the project locally:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Clone the repository:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   git clone <your-repository-url>
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Navigate to the project directory:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   cd winter-trip
+   ```
 
-## Learn More
+3. Install dependencies:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Start the development server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The frontend development is nearing completion. The project is built as a practical application of modern React and Next.js development concepts.
+
+---
+
+**WinterTrip** – Make unforgettable winter memories!
