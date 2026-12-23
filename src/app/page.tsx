@@ -109,7 +109,7 @@ export default async function Home() {
               <div className="absolute -top-5 -right-5 w-32 h-32 bg-[#da2c38] rounded-2xl -z-10" />
 
               <img
-                src="/images/winter-family.jpg"
+                src="/images/family.jpg"
                 alt="Family enjoying a magical winter holiday"
                 className="w-full h-[480px] object-cover rounded-3xl shadow-xl"
               />
@@ -118,7 +118,7 @@ export default async function Home() {
                 <div className="flex items-center gap-2 mb-2">
                   <Heart size={22} className="text-[#da2c38]" />
                   <span className="font-bold text-[#226f54]">
-                    Made with love
+                    Winter Trip
                   </span>
                 </div>
                 <p className="text-sm text-[#226f54]/70">
@@ -129,7 +129,7 @@ export default async function Home() {
           </div>
 
           <div className="grid sm:grid-cols-3 gap-8 mt-32">
-            <div className="text-center p-8 rounded-2xl bg-white/50">
+            <div className="text-center p-8 rounded-2xl bg-white/50 cursor-pointer">
               <div className="w-14 h-14 rounded-full bg-[#226f54] flex items-center justify-center mx-auto mb-5">
                 <Heart size={26} className="text-[#f4f0bb]" />
               </div>
@@ -141,7 +141,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="text-center p-8 rounded-2xl bg-white/50">
+            <div className="text-center p-8 rounded-2xl bg-white/50 cursor-pointer">
               <div className="w-14 h-14 rounded-full bg-[#da2c38] flex items-center justify-center mx-auto mb-5">
                 <Compass size={26} className="text-white" />
               </div>
@@ -153,7 +153,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="text-center p-8 rounded-2xl bg-white/50">
+            <div className="text-center p-8 rounded-2xl bg-white/50 cursor-pointer">
               <div className="w-14 h-14 rounded-full bg-[#226f54] flex items-center justify-center mx-auto mb-5">
                 <Sparkles size={26} className="text-[#f4f0bb]" />
               </div>

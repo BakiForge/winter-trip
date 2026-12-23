@@ -7,6 +7,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Winter Trip | Home",
   description: "Winter Trip | Home",
+  icons: {
+    icon: "/icons/winter-trip-icon.ico"
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

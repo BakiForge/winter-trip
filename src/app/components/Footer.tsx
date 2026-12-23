@@ -42,32 +42,12 @@ export default function Footer() {
                 Follow our journey and discover the magic of winter.
               </p>
 
-              <div className="flex gap-4">
-                <a
-                  href="#"
-                  aria-label="Instagram"
-                  className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#da2c38] transition"
-                >
-                </a>
-                <a
-                  href="#"
-                  aria-label="Facebook"
-                  className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#da2c38] transition"
-                >
-                </a>
-                <a
-                  href="#"
-                  aria-label="Twitter"
-                  className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#da2c38] transition"
-                >
-                </a>
-              </div>
             </div>
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-sm text-white/50">
             <p>
-              © 2026 WinterTrip. All rights reserved.
+              © 2026 WinterTrip. By BakiForge. All rights reserved.
             </p>
 
             <p className="flex items-center gap-2">

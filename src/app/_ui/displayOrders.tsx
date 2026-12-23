@@ -17,9 +17,6 @@ export default function DisplayOrders() {
                 <main className="max-w-7xl mx-auto px-6 pt-24 pb-16">
 
         <div className="mb-10">
-            <span className="text-[#DF2935] uppercase tracking-[3px] text-sm font-bold">
-                Your winter adventure
-            </span>
 
             <h1 className="text-4xl font-bold text-[#216E55] mt-3">
                 My Orders
@@ -55,8 +52,12 @@ export default function DisplayOrders() {
                     <div className="bg-white rounded-2xl shadow-md overflow-hidden">
 
                         <div className="relative h-48 bg-gradient-to-br from-[#216E55] to-[#91BDA5] flex items-center justify-center">
-                            <span className="text-6xl">🏔️</span>
-
+                            <img
+                                src={`images/photo${order!.id}.jpg`}
+                                alt={order!.destination}
+                                className="w-full h-full object-cover"
+                            />
+                            
                             <span className="absolute top-4 left-4 bg-white text-[#216E55] text-xs font-bold px-3 py-2 rounded-full">
                                 WINTER TRIP
                             </span>

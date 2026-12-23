@@ -14,8 +14,6 @@ export default function Loading() {
                     Loading...
                 </p>
 
-                <span className="text-3xl">❄️</span>
-
             </div>
         </main>
     );
